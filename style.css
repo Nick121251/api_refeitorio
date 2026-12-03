@@ -1,0 +1,36 @@
+body{
+    background-color: #f1f1ca;
+}
+#xuxa{
+    text-align: center;
+    padding: 2em;
+    margin: 3.5em;
+    margin-left: 40rem;
+    margin-right: 40rem;
+    border: 0.3rem solid black;
+    border-radius: 2rem;
+    background-color: rgb(166, 194, 194);
+}
+#xuxa {
+  position: relative;
+  display: inline-block;
+}
+
+#xuxa img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2rem;
+}
+
+#textosobreposto {
+  position: absolute;
+  top: 50%; 
+  left: 50%; 
+  transform: translate(-50%, -50%); 
+  background-color: #000000; 
+  color: #fff; 
+  padding: 10px 20px; 
+  font-size: 20px; 
+  text-align: center;
+}

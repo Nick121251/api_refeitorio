@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ptbr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refeitório</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="xuxa">
+        <img src="/r.webp" alt="">   
+        <div id="textsobreposto"><h1>Refeitório Bomba Atômica</h1>
+            
+        <input type="text" id="fortnight"><button type="button" id="botaor">registrar comida</button><br>
+        <p id="res" style="color: rgb(126, 235, 104);"></p>
+            
+        <input type="text" id="fortnight2"><button type="button" id="botaob">buscar comida</button><br>
+        <p id="res2" style="color: rgb(126, 235, 104);"></p>
+        
+        <input type="text" id="fortnight3"><button type="button" id="botaod">remover comida</button><br>
+        <p id="res3" style="color: rgb(126, 235, 104);"></p>
+
+        <button type="button" id="botaol">listar comidas</button>
+        <ul id="lista" style="color: rgb(126, 235, 104)"></ul>
+        </div>
+    </div>
+    <script defer>
+        const API = "http://127.0.0.1:8000";
+
+        const input = document.getElementById("fortnight")
+        const input2 = document.getElementById("fortnight2")
+        const input3 = document.getElementById("fortnight3")
+        const buscar = document.getElementById("buscar")
+
+        function mostrar(msg) {
+    res.textContent = msg;
+    setTimeout(() => res.textContent = "", 2000);
+}
+        function show(msg) {
+    res2.textContent = msg;
+    setTimeout(() => res2.textContent = "", 2000);
+}        
+        function despair(msg) {
+    res3.textContent = msg;
+    setTimeout(() => res3.textContent = "", 2000);
+}        
+
+// 1) POST: registrar
+    document.getElementById("botaor").addEventListener("click", async () => {
+    try {    
+        const comida = input.value.trim();
+        if (!comida) return mostrar("digite uma comida primeiro!");
+
+        const r = await fetch(`${API}/cardapio/registrar?comida=${encodeURIComponent(comida)}`, { method: "POST" });
+        const data = await r.json();
+        mostrar(data.mensagem);
+        input.value = ""
+        carregarLista();
+         
+    } catch(e){
+        console.error(e);
+    }
+});
+
+// 2) GET: buscar
+    document.getElementById("botaob").addEventListener("click", async () => {
+
+    try{
+        const comida = input2.value.trim();
+        if (!comida) return show("digite o que buscar!");
+
+        const r = await fetch(`${API}/cardapio/buscar?comida_e=${encodeURIComponent(comida)}`);
+        const data = await r.json();
+        show(data.mensagem);
+    } catch(e){
+        console.error(e);
+    }
+});
+
+    // 3) POST: remover
+document.getElementById("botaod").addEventListener("click", async () => {
+    try {    
+        const comida = input3.value.trim();
+        if (!comida) return despair("digite uma comida primeiro!");
+
+        const r = await fetch(`${API}/cardapio/remover?comida=${encodeURIComponent(comida)}`, { method: "DELETE" });
+        const data = await r.json();
+        despair(data.mensagem);
+        input3.value = "";
+        carregarLista();
+         
+    } catch(e){
+        console.error(e);
+    }
+});
+
+
+// 3) GET: listar
+    async function carregarLista() {
+    try {
+        const r = await fetch(`${API}/cardapio`);
+        const data = await r.json();
+
+        lista.innerHTML = "";
+        data.cardapio.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            lista.appendChild(li);
+        });
+    } catch (e) {
+        console.error(e);
+    }
+}
+
+carregarLista();
+document.getElementById("botaol").addEventListener("click", carregarLista);
+    </script>
+</body>
+</html>
